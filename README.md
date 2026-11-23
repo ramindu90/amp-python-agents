@@ -14,7 +14,7 @@ GitHub [`ramindu90/iPaaSMocks`](https://github.com/ramindu90/iPaaSMocks), folder
 | `tax` | Civica Tax Agency | `taxmcp` |
 
 When adding the agent in Agent Manager (**Add Agent → Platform-Hosted Agent → Source Code**):
-repository `https://github.com/ramindu90/amp-demo-agents`, branch `main`, **Project Path = the
+repository `https://github.com/ramindu90/amp-python-agents`, branch `main`, **Project Path = the
 folder** (e.g. `tax`), Python 3.12, start command `python main.py`, agent type Chat Agent.
 The step-by-step runbook (Devant deploy, LLM provider, MCP server, agent, test prompts) is
 each folder's `README.md`.

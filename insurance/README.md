@@ -135,14 +135,14 @@ match your Devant org handle.
 
 ### Part D — Agent Manager: deploy this Python agent
 
-Prerequisite: this repo is pushed to `https://github.com/ramindu90/amp-demo-agents`
+Prerequisite: this repo is pushed to `https://github.com/ramindu90/amp-python-agents`
 (if the repo is private, add a **Git Secret** with a GitHub PAT in step 3).
 
 1. **Projects** → open/create a project (e.g. `insurance`).
 2. **Add Agent** → **Platform-Hosted Agent** → **Source Code**.
 3. Fill in:
    - Name `insurance-python-agent`
-   - GitHub Repository `https://github.com/ramindu90/amp-demo-agents`, Branch `main`
+   - GitHub Repository `https://github.com/ramindu90/amp-python-agents`, Branch `main`
    - Project Path `insurance` (this agent's folder in the repository)
    - Build: **Python**, Language Version `3.12`, Start Command `python main.py`
    - **Enable auto instrumentation**: on (traces in the Traces tab)

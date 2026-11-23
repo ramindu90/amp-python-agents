@@ -27,7 +27,7 @@ copied into one self-contained Devant integration: `taxmcp` in GitHub
 same package — no separate REST component needed).
 
 Same engine as the `insurance/` and `energy/` agents in this repository
-([`ramindu90/amp-demo-agents`](https://github.com/ramindu90/amp-demo-agents)); only the prompt, names and env var
+([`ramindu90/amp-python-agents`](https://github.com/ramindu90/amp-python-agents)); only the prompt, names and env var
 names differ. In Agent Manager the **Project Path is `tax`**.
 
 ## Files
@@ -137,7 +137,7 @@ Reuse the insurance one (e.g. `insurance-openai`) or create a new one:
 2. **Add Agent** → **Platform-Hosted Agent** → **Source Code**.
 3. Fill in:
    - Name `tax-python-agent`
-   - GitHub Repository `https://github.com/ramindu90/amp-demo-agents`, Branch `main`
+   - GitHub Repository `https://github.com/ramindu90/amp-python-agents`, Branch `main`
    - Project Path `tax` (the folder of this agent in the repository)
    - Build: **Python**, Language Version `3.12`, Start Command `python main.py`
    - **Enable auto instrumentation**: on (traces in the Traces tab)

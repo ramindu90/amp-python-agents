@@ -133,7 +133,7 @@ Reuse the insurance one (e.g. `insurance-openai`) or create a new one:
 2. **Add Agent** → **Platform-Hosted Agent** → **Source Code**.
 3. Fill in:
    - Name `energy-python-agent`
-   - GitHub Repository `https://github.com/ramindu90/amp-demo-agents`, Branch `main`
+   - GitHub Repository `https://github.com/ramindu90/amp-python-agents`, Branch `main`
    - Project Path `energy` (this agent's folder in the repository)
    - Build: **Python**, Language Version `3.12`, Start Command `python main.py`
    - **Enable auto instrumentation**: on (traces in the Traces tab)
