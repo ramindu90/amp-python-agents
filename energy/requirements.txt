@@ -1,0 +1,18 @@
+langchain>=1.3.0
+langchain-core>=1.4.9
+langchain-openai>=0.3.35
+langgraph>=0.5.0
+# MultiServerMCPClient: turns the tools the (proxied) MCP server advertises
+# into LangChain tools.
+langchain-mcp-adapters>=0.1.0
+
+# AgentID token minting (agent_identity.py); also pulled in by openai/mcp.
+httpx>=0.27
+
+fastapi==0.139.0
+uvicorn[standard]==0.47.0
+pydantic==2.13.4
+
+# Agent Manager's auto-instrumentation (traceloop) breaks on wrapt 2.x —
+# same pin as AMP's own samples (traceloop/openllmetry#4009).
+wrapt==1.17.3
