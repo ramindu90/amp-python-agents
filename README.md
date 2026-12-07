@@ -12,6 +12,7 @@ GitHub [`ramindu90/iPaaSMocks`](https://github.com/ramindu90/iPaaSMocks), folder
 | `insurance` | HealthGuard Insurance | `insurancemcp` |
 | `energy` | Solara Energía | `energymcp` |
 | `tax` | Civica Tax Agency | `taxmcp` |
+| `retail` | Nordvik Studio | `retailmcp` |
 
 When adding the agent in Agent Manager (**Add Agent → Platform-Hosted Agent → Source Code**):
 repository `https://github.com/ramindu90/amp-python-agents`, branch `main`, **Project Path = the
@@ -23,6 +24,8 @@ Adding a new use case: copy the closest folder to `<id>/`, rename the env prefix
 (`<ID>_MCP_*`), rewrite the system prompt in `agent.py` and the README's tool table, demo
 data and test prompts; add `<id>mcp` to iPaaSMocks from the k8s pack's `mock_<id>_backend`
 (types, logic, data, mcp_server — no REST services).
+
+Same pattern: `retail/` was copied from `tax/` (2026-12-07).
 
 The earlier single-agent repos `amp-insurance-agent` and `amp-energy-agent` are superseded by
 the `insurance/` and `energy/` folders here (same code).
