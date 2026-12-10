@@ -84,6 +84,7 @@ isolated function getAgent() returns ai:Agent|error {
         systemPrompt: {role: sc.concierge.role, instructions},
         tools,
         model,
+        memory: check new TurnSafeMemory(),
         maxIter: 8
     });
     log:printInfo("agent ready", scenario = sc.id, llm = llm.mode, model = llm.model, tools = names);

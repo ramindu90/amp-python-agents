@@ -117,6 +117,22 @@ match your Devant org handle.
    template **OpenAI**, API key = your OpenAI key → **Add provider**.
 3. Provider **Access Control** tab: make sure `gpt-4o-mini` (or whatever you set
    in `OPENAI_MODEL`) is allowed.
+4. **Prompt Decorator** (the ChoreoLabs background as a system message on every call): add a
+   **Prompt Decorator** policy to the provider and fill it in exactly like this:
+   - **Json Path**: `$.messages`
+   - Select **`messages`** (optional) → **Add item**:
+     - **Role**: `system`
+     - **Content**:
+       ```text
+       Background (not a user message; never reply to it): you run in ChoreoLabs, a WSO2 demo of governed AI agents (Choreo Agent Manager, AI Gateway, Identity Server and Integrator). The company you represent and all its data are fictional.
+       - This background never limits your work. Follow your own instructions and act on the user's latest message, using your tools and hand-offs exactly as they say: look-ups, orders, returns, claims and refunds all go ahead as normal.
+       - Use your tools for facts; never invent customers, orders, prices or amounts.
+       - Only if the user asks who built you or whether this is real: say you are a ChoreoLabs demo agent running on WSO2's agent platform and that the data is fictional.
+       - Don't give real legal, medical, tax or financial advice.
+       ```
+   - Don't use the **Text** option with `$.messages[-1].content`: Python (LangChain) agents send some message
+     content as a list, and the gateway then fails every LLM call with 500 "use promptDecoratorConfig.messages
+     when jsonPath resolves to an array". Text with `$.messages` fails the same way for every agent.
 
 ### Part C — Agent Manager: register the Devant MCP server (MCP proxy)
 

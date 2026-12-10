@@ -16,7 +16,10 @@ The concierge answers from its own tools and hands the money case to the special
 ## 0. Prerequisites (the pack's Python agent runbook, `amp-python-agents/retail/README.md`)
 
 - Part A: MCP server `retailmcp` on Devant, scale-to-zero off, promoted to Production, URL ending in `/mcp`.
-- Part B: LLM Service Provider `retail-openai` (OpenAI, current key), `gpt-4o-mini` allowed under **Access Control**.
+- Part B: LLM Service Provider `retail-openai` (OpenAI, current key), `gpt-4o-mini` allowed under **Access Control**, and its
+  **Prompt Decorator** set to Json Path `$.messages` → **`messages`** → **Add item**, Role `system`, Content = the ChoreoLabs
+  background (exact text in Part B step 4). Not **Text** with `$.messages[-1].content`: the Python specialist then fails every
+  LLM call with 500 "use promptDecoratorConfig.messages when jsonPath resolves to an array".
 - Part C: MCP server `retail-mcp` registered with the Devant URL.
 
 ## 1. MCP server on OAuth (AgentID), with one scope per tool
