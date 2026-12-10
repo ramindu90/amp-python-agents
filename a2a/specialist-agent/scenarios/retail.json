@@ -62,7 +62,12 @@
     "backup": [
       "Please order the Merino Scarf, one size.",
       "Please order the Denim Jacket in size M (EUR 89, then returnable automatically).",
-      "Please order the Rain Jacket in size M (EUR 129, then a return goes to review)."
+      "Please order the Rain Jacket in size M (EUR 129, then a return goes to review).",
+      "Please order the Slim Jeans in indigo, size 32. (EUR 59, refunded automatically) Then: The Slim Jeans from order <new NV number> are too tight, I want to return them.",
+      "Please order the Chunky Knit Sweater in cream, size M. (EUR 79, refunded automatically) Then: The sweater from order <new NV number> is itchy, I want my money back.",
+      "Please order the Organic Cotton T-shirt in black, size M. (EUR 39, refunded automatically) Then: The t-shirt from order <new NV number> shrank after one wash, I want to return it.",
+      "Please order the Leather Ankle Boots in black, size 39. (EUR 159, Returns Agent review) Then: The boots from order <new NV number> have a loose heel, I want a refund.",
+      "Please order the Wool Blend Coat in black, size L. (EUR 249, Returns Agent review) Then: The black coat from order <new NV number> has a broken button, I want my money back."
     ],
     "reset": "Restart retailmcp on Devant (each item can be returned once; data is in memory)."
   },
