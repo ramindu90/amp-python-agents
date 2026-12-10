@@ -13,6 +13,7 @@ GitHub [`ramindu90/iPaaSMocks`](https://github.com/ramindu90/iPaaSMocks), folder
 | `energy` | Solara Energía | `energymcp` |
 | `tax` | Civica Tax Agency | `taxmcp` |
 | `retail` | Nordvik Studio | `retailmcp` |
+| `a2a/concierge-agent` + `a2a/specialist-agent` | A2A pair for any pack (`SCENARIO`): WSO2 Integrator (Ballerina) chat agent + Python A2A specialist; see `a2a/README.md` | the pack's `<id>mcp` |
 
 When adding the agent in Agent Manager (**Add Agent → Platform-Hosted Agent → Source Code**):
 repository `https://github.com/ramindu90/amp-python-agents`, branch `main`, **Project Path = the

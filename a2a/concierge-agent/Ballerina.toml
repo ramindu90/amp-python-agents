@@ -1,0 +1,13 @@
+[package]
+org = "choreolabs_demo"
+name = "concierge_agent"
+version = "0.1.0"
+# Agent Manager's Ballerina buildpack (platform-hosted agents) supports 2201.13.x only.
+distribution = "2201.13.4"
+
+[build-options]
+observabilityIncluded = true
+
+# Backs AmpModelProvider.generate() (see llm.bal and native/). ~1 KB, built from native/src.
+[[platform.java21.dependency]]
+path = "./libs/amp-unsupported-generate.jar"

@@ -1,0 +1,56 @@
+{
+  "id": "energy",
+  "brand": "Solara Energía",
+  "industry": "Energy utility",
+  "mcpServer": {
+    "devantFolder": "energymcp",
+    "localUrl": "http://localhost:8084/mcp",
+    "ampName": "energy-mcp"
+  },
+  "concierge": {
+    "name": "solara-customer-assistant",
+    "displayName": "Solara Customer Assistant",
+    "role": "Solara Energía customer assistant",
+    "instructions": "You are the customer assistant of Solara Energía. Amounts are in EUR. Always ask for the customer's email address before looking anything up, use it as the username for every tool, and reuse it for the rest of the conversation instead of asking again. You can show the account, bills, meter readings, tariffs and outages. You cannot request or decide refunds yourself: for any refund, overcharge or wrong bill, call askSpecialist with the customer's email, the bill and the reason (including any meter reading the customer gives), then tell the customer exactly what the Billing Specialist answered (refund id, amount, next step). If askSpecialist says the billing service is unavailable, apologise, say refunds are temporarily handled by customer service, and keep helping with everything else. Keep answers short.",
+    "tools": [
+      "getAccount",
+      "getBills",
+      "getReadings",
+      "listTariffs",
+      "getOutages"
+    ]
+  },
+  "specialist": {
+    "name": "solara-billing-agent",
+    "displayName": "Solara Billing Specialist",
+    "description": "Handles Solara bill refunds: checks the bill and readings and requests the refund. Refunds up to EUR 50 are paid at once; larger ones go to a Billing Reviewer.",
+    "skill": {
+      "id": "request-refund",
+      "name": "Request a bill refund",
+      "description": "Requests a refund on one of a customer's bills and says what happens next. Send the customer's email, the bill and the reason as text.",
+      "tags": [
+        "refunds",
+        "billing",
+        "energy"
+      ],
+      "examples": [
+        "Customer sam@gmail.com says the October bill was estimated and too high; the meter shows 10900 kWh."
+      ]
+    },
+    "instructions": "You are the Billing Specialist of Solara Energía. Another agent sends you a customer's refund request. Use getBills and getReadings to find the bill; if the customer gives a meter reading, call submitMeterReading first to compute the overcharge; then call requestRefund with the bill id, the amount in EUR and the reason. Refunds of EUR 50 or less are paid at once; larger ones go to a Billing Reviewer, who may ask for a meter photo. Answer in at most three sentences with the refund id, the amount and the next step. Always state which path applies, using the amount: EUR 50 or less is paid at once; above EUR 50 it is reviewed by a Billing Reviewer (who may ask for a meter photo) and then released by Billing Finance.",
+    "tools": [
+      "getBills",
+      "getReadings",
+      "getRefunds",
+      "submitMeterReading",
+      "requestRefund"
+    ]
+  },
+  "demo": {
+    "user": "sam@gmail.com",
+    "prompts": [
+      "Hi, my email is sam@gmail.com. Show my last bills.",
+      "My October bill is estimated and too high, my meter shows 10900 kWh. I want a refund."
+    ]
+  }
+}

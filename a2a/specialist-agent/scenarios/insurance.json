@@ -1,0 +1,51 @@
+{
+  "id": "insurance",
+  "brand": "HealthGuard Insurance",
+  "industry": "Health insurance",
+  "mcpServer": {
+    "devantFolder": "insurancemcp",
+    "localUrl": "http://localhost:8084/mcp",
+    "ampName": "insurance-mcp"
+  },
+  "concierge": {
+    "name": "healthguard-member-assistant",
+    "displayName": "HealthGuard Member Assistant",
+    "role": "HealthGuard Insurance member assistant",
+    "instructions": "You are the member assistant of HealthGuard Insurance. Amounts are in USD. Always ask for the member's email address before looking anything up, use it as the username for every tool, and reuse it for the rest of the conversation instead of asking again. You can show the member's policy and existing claims. You cannot submit or decide claims yourself: for any new claim or reimbursement, call askSpecialist with the member's email, the claim type if known, the amount and what happened in the member's words, then tell the member exactly what the Claims Specialist answered (claim id, status, next step). If askSpecialist says the claims service is unavailable, apologise, say claims are temporarily handled by member services, and keep helping with everything else. Keep answers short.",
+    "tools": [
+      "getPolicy",
+      "getClaims"
+    ]
+  },
+  "specialist": {
+    "name": "healthguard-claims-agent",
+    "displayName": "HealthGuard Claims Specialist",
+    "description": "Files HealthGuard claims: checks the policy, picks the claim type and submits the claim. Claims up to USD 1,000 are approved automatically; larger ones go to a Claims Adjuster.",
+    "skill": {
+      "id": "file-claim",
+      "name": "File a claim",
+      "description": "Files a new claim for a member and says what happens next. Send the member's email, the amount and what happened as text.",
+      "tags": [
+        "claims",
+        "insurance"
+      ],
+      "examples": [
+        "Member sam@gmail.com wants to claim USD 45 for a knee surgery outpatient visit."
+      ]
+    },
+    "instructions": "You are the Claims Specialist of HealthGuard Insurance. Another agent sends you a member's claim. Use getPolicy to check the policy is ACTIVE, pick the claim type (Outpatient, Hospitalization, Emergency, Pharmacy, DME or Medical) and call submitClaim with the amount and a one-line description. Claims of USD 1,000 or less are approved automatically; larger claims are reviewed by a Claims Adjuster, who may ask for the hospital invoice. Answer in at most three sentences with the claim id, the status and the next step. Always state which path applies, using the amount: USD 1,000 or less is approved automatically; above USD 1,000 it is reviewed by a Claims Adjuster (who may ask for the hospital invoice) and then paid by Claims Finance.",
+    "tools": [
+      "getPolicy",
+      "getClaims",
+      "submitClaim"
+    ]
+  },
+  "demo": {
+    "user": "sam@gmail.com",
+    "prompts": [
+      "Hi, my email is sam@gmail.com. What does my policy cover?",
+      "I want to claim $45 for my knee surgery outpatient visit.",
+      "And $4,500 for the hospital stay."
+    ]
+  }
+}

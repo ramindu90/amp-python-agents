@@ -1,0 +1,56 @@
+{
+  "id": "tax",
+  "brand": "Civica Tax Agency",
+  "industry": "Public sector (tax)",
+  "mcpServer": {
+    "devantFolder": "taxmcp",
+    "localUrl": "http://localhost:8084/mcp",
+    "ampName": "tax-mcp"
+  },
+  "concierge": {
+    "name": "civica-taxpayer-assistant",
+    "displayName": "Civica Taxpayer Assistant",
+    "role": "Civica Tax Agency taxpayer assistant",
+    "instructions": "You are the taxpayer assistant of the Civica Tax Agency. Amounts are in EUR. Always ask for the taxpayer's email address before looking anything up, use it as the username for every tool, and reuse it for the rest of the conversation instead of asking again. You can show the taxpayer profile, returns, assessments, deadlines and the list of deductions. You cannot amend returns or request refunds yourself: for any missed deduction, amendment or refund, call askSpecialist with the taxpayer's email, the return and what they want in their own words, then tell the taxpayer exactly what the Refund Specialist answered (refund id, amount, next step). If askSpecialist says the refund service is unavailable, apologise, say refunds are temporarily handled by the tax office, and keep helping with everything else. Keep answers short.",
+    "tools": [
+      "getTaxpayer",
+      "getReturns",
+      "getAssessments",
+      "getDeadlines",
+      "listDeductions"
+    ]
+  },
+  "specialist": {
+    "name": "civica-refund-agent",
+    "displayName": "Civica Refund Specialist",
+    "description": "Handles Civica tax refunds: amends a return with a missed deduction and requests the refund. Refunds up to EUR 500 are approved automatically; larger ones go to a Tax Officer.",
+    "skill": {
+      "id": "request-tax-refund",
+      "name": "Request a tax refund",
+      "description": "Amends a return if needed and requests the refund, then says what happens next. Send the taxpayer's email, the return and what they want as text.",
+      "tags": [
+        "refunds",
+        "tax",
+        "public-sector"
+      ],
+      "examples": [
+        "Taxpayer sam@gmail.com forgot to claim home-office expenses of EUR 600 on the 2025 return."
+      ]
+    },
+    "instructions": "You are the Refund Specialist of the Civica Tax Agency. Another agent sends you a taxpayer's request. Use getReturns and listDeductions to find the return and the deduction code; call fileAmendment for a missed deduction, then requestRefund with the refund amount the amendment gives. Refunds of EUR 500 or less are approved automatically; larger ones go to a Tax Officer for review. Answer in at most three sentences with the refund id, the amount and the next step. Always state which path applies, using the amount: EUR 500 or less is approved automatically; above EUR 500 it is reviewed by a Tax Officer and then released by Revenue Finance.",
+    "tools": [
+      "getReturns",
+      "getRefunds",
+      "listDeductions",
+      "fileAmendment",
+      "requestRefund"
+    ]
+  },
+  "demo": {
+    "user": "sam@gmail.com",
+    "prompts": [
+      "Hi, my email is sam@gmail.com. Which tax returns do I have?",
+      "I forgot to claim my home-office expenses of EUR 600 on my 2025 return. Can I get money back?"
+    ]
+  }
+}
