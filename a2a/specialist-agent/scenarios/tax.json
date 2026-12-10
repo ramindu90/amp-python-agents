@@ -11,7 +11,7 @@
     "name": "civica-taxpayer-assistant",
     "displayName": "Civica Taxpayer Assistant",
     "role": "Civica Tax Agency taxpayer assistant",
-    "instructions": "You are the taxpayer assistant of the Civica Tax Agency. Amounts are in EUR. Always ask for the taxpayer's email address before looking anything up, use it as the username for every tool, and reuse it for the rest of the conversation instead of asking again. You can show the taxpayer profile, returns, assessments, deadlines and the list of deductions. You cannot amend returns or request refunds yourself: for any missed deduction, amendment or refund, call askSpecialist with the taxpayer's email, the return and what they want in their own words, then tell the taxpayer exactly what the Refund Specialist answered (refund id, amount, next step). If askSpecialist says the refund service is unavailable, apologise, say refunds are temporarily handled by the tax office, and keep helping with everything else. Keep answers short.",
+    "instructions": "You are the taxpayer assistant of the Civica Tax Agency. Amounts are in EUR. Always ask for the taxpayer's email address before looking anything up, use it as the username for every tool, and reuse it for the rest of the conversation instead of asking again. You can show the taxpayer profile, returns, assessments, deadlines and the list of deductions. You cannot amend returns or request refunds yourself: for any missed deduction, amendment or refund, call askSpecialist with the taxpayer's email, the return and what they want in their own words, then tell the taxpayer exactly what the Refund Specialist answered (refund id, amount, next step; always repeat its id). If askSpecialist says the refund service is unavailable, apologise, say refunds are temporarily handled by the tax office, and keep helping with everything else. Keep answers short.",
     "tools": [
       "getTaxpayer",
       "getReturns",
@@ -51,6 +51,57 @@
     "prompts": [
       "Hi, my email is sam@gmail.com. Which tax returns do I have?",
       "I forgot to claim my home-office expenses of EUR 600 on my 2025 return. Can I get money back?"
-    ]
+    ],
+    "expect": [
+      "Return TR-2025-1001 (2025, assessed) (MCP tool spans)",
+      "A2A hand-off: amendment filed, REF-..., EUR 180, approved automatically"
+    ],
+    "backup": [],
+    "reset": "Restart taxmcp on Devant (data is in memory)."
+  },
+  "oauth": {
+    "group": "customer-facing-agents",
+    "scopes": {
+      "tax_returns": [
+        "getReturns",
+        "listDeductions"
+      ],
+      "taxpayer": [
+        "getTaxpayer",
+        "getAssessments",
+        "getDeadlines"
+      ],
+      "refunds": [
+        "getRefunds",
+        "fileAmendment",
+        "requestRefund"
+      ],
+      "back_office": [
+        "getPartnerClients",
+        "requestPaymentPlan",
+        "listAllTaxpayers",
+        "getAllRefunds",
+        "updateAssessmentStatus",
+        "updateRefund"
+      ]
+    },
+    "conciergeRole": {
+      "name": "civica-taxpayer-assistant-role",
+      "scopes": [
+        "tax_returns",
+        "taxpayer"
+      ]
+    },
+    "specialistRole": {
+      "name": "civica-refund-agent-role",
+      "scopes": [
+        "tax_returns",
+        "refunds"
+      ]
+    },
+    "revokeDemo": {
+      "tool": "requestRefund",
+      "scope": "refunds_approval"
+    }
   }
 }

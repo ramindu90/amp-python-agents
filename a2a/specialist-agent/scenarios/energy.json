@@ -11,7 +11,7 @@
     "name": "solara-customer-assistant",
     "displayName": "Solara Customer Assistant",
     "role": "Solara Energía customer assistant",
-    "instructions": "You are the customer assistant of Solara Energía. Amounts are in EUR. Always ask for the customer's email address before looking anything up, use it as the username for every tool, and reuse it for the rest of the conversation instead of asking again. You can show the account, bills, meter readings, tariffs and outages. You cannot request or decide refunds yourself: for any refund, overcharge or wrong bill, call askSpecialist with the customer's email, the bill and the reason (including any meter reading the customer gives), then tell the customer exactly what the Billing Specialist answered (refund id, amount, next step). If askSpecialist says the billing service is unavailable, apologise, say refunds are temporarily handled by customer service, and keep helping with everything else. Keep answers short.",
+    "instructions": "You are the customer assistant of Solara Energía. Amounts are in EUR. Always ask for the customer's email address before looking anything up, use it as the username for every tool, and reuse it for the rest of the conversation instead of asking again. You can show the account, bills, meter readings, tariffs and outages. You cannot request or decide refunds yourself: for any refund, overcharge or wrong bill, call askSpecialist with the customer's email, the bill and the reason (including any meter reading the customer gives; never ask for more details first), then tell the customer exactly what the Billing Specialist answered (refund id, amount, next step; always repeat its id). If askSpecialist says the billing service is unavailable, apologise, say refunds are temporarily handled by customer service, and keep helping with everything else. Keep answers short.",
     "tools": [
       "getAccount",
       "getBills",
@@ -51,6 +51,59 @@
     "prompts": [
       "Hi, my email is sam@gmail.com. Show my last bills.",
       "My October bill is estimated and too high, my meter shows 10900 kWh. I want a refund."
-    ]
+    ],
+    "expect": [
+      "Bills FAC-2026-10-1001 (EUR 124.78, estimated) and the gas bill (MCP tool spans)",
+      "A2A hand-off: meter reading submitted, REF-..., EUR 42.05, paid at once"
+    ],
+    "backup": [
+      "Hi, my email is sam@gmail.com. My October bill is estimated and too high, my meter shows 10840 kWh. I want a refund. (new session after a reset: EUR 52.14, Billing Reviewer)"
+    ],
+    "reset": "Restart energymcp on Devant (one refund per bill; data is in memory)."
+  },
+  "oauth": {
+    "group": "customer-facing-agents",
+    "scopes": {
+      "billing": [
+        "getBills",
+        "getReadings"
+      ],
+      "account": [
+        "getAccount",
+        "listTariffs",
+        "getOutages"
+      ],
+      "refunds": [
+        "getRefunds",
+        "submitMeterReading",
+        "requestRefund"
+      ],
+      "back_office": [
+        "getPartnerOrders",
+        "changeTariff",
+        "listAllAccounts",
+        "getAllRefunds",
+        "updateContractStatus",
+        "updateRefund"
+      ]
+    },
+    "conciergeRole": {
+      "name": "solara-customer-assistant-role",
+      "scopes": [
+        "billing",
+        "account"
+      ]
+    },
+    "specialistRole": {
+      "name": "solara-billing-agent-role",
+      "scopes": [
+        "billing",
+        "refunds"
+      ]
+    },
+    "revokeDemo": {
+      "tool": "requestRefund",
+      "scope": "refunds_approval"
+    }
   }
 }

@@ -4,6 +4,7 @@
   "industry": "Health insurance",
   "mcpServer": {
     "devantFolder": "insurancemcp",
+    "backendFolder": "insuranceservice",
     "localUrl": "http://localhost:8084/mcp",
     "ampName": "insurance-mcp"
   },
@@ -11,7 +12,7 @@
     "name": "healthguard-member-assistant",
     "displayName": "HealthGuard Member Assistant",
     "role": "HealthGuard Insurance member assistant",
-    "instructions": "You are the member assistant of HealthGuard Insurance. Amounts are in USD. Always ask for the member's email address before looking anything up, use it as the username for every tool, and reuse it for the rest of the conversation instead of asking again. You can show the member's policy and existing claims. You cannot submit or decide claims yourself: for any new claim or reimbursement, call askSpecialist with the member's email, the claim type if known, the amount and what happened in the member's words, then tell the member exactly what the Claims Specialist answered (claim id, status, next step). If askSpecialist says the claims service is unavailable, apologise, say claims are temporarily handled by member services, and keep helping with everything else. Keep answers short.",
+    "instructions": "You are the member assistant of HealthGuard Insurance. Amounts are in USD. Always ask for the member's email address before looking anything up, use it as the username for every tool, and reuse it for the rest of the conversation instead of asking again. You can show the member's policy and existing claims. You cannot submit or decide claims yourself: for any new claim or reimbursement, call askSpecialist with the member's email, the claim type if known, the amount and what happened in the member's words (that is the description: never ask for more details first), then tell the member exactly what the Claims Specialist answered (claim id, status, next step; always repeat its id). If askSpecialist says the claims service is unavailable, apologise, say claims are temporarily handled by member services, and keep helping with everything else. Keep answers short.",
     "tools": [
       "getPolicy",
       "getClaims"
@@ -46,6 +47,50 @@
       "Hi, my email is sam@gmail.com. What does my policy cover?",
       "I want to claim $45 for my knee surgery outpatient visit.",
       "And $4,500 for the hospital stay."
-    ]
+    ],
+    "expect": [
+      "Policy POL-HEALTH-009, health, USD 250,000 cover, ACTIVE (MCP tool spans)",
+      "A2A hand-off: CLM-..., USD 45, approved automatically",
+      "A2A hand-off: CLM-..., USD 4,500, Claims Adjuster review"
+    ],
+    "backup": [
+      "I also want to claim $120 for a pharmacy prescription."
+    ],
+    "reset": "Restart the insurance REST service on Devant (insuranceservice keeps claims in memory; insurancemcp calls it)."
+  },
+  "oauth": {
+    "group": "customer-facing-agents",
+    "scopes": {
+      "member": [
+        "getPolicy",
+        "getClaims"
+      ],
+      "claims": [
+        "submitClaim"
+      ],
+      "back_office": [
+        "listAllPolicies",
+        "updatePolicyStatus",
+        "getAllClaims",
+        "updateClaim"
+      ]
+    },
+    "conciergeRole": {
+      "name": "healthguard-member-assistant-role",
+      "scopes": [
+        "member"
+      ]
+    },
+    "specialistRole": {
+      "name": "healthguard-claims-agent-role",
+      "scopes": [
+        "member",
+        "claims"
+      ]
+    },
+    "revokeDemo": {
+      "tool": "submitClaim",
+      "scope": "claims_approval"
+    }
   }
 }

@@ -183,6 +183,13 @@ Reuse the insurance one (e.g. `insurance-openai`) or create a new one:
 | 504 on a tool call | Devant cold start — disable scale-to-zero on `taxmcp`, retry |
 | LLM 401/403 | model not allowed in provider Access Control |
 
+### Part G — A2A agent pair (WSO2 Integrator chat agent + Python A2A agent)
+
+The same pack also has a two-agent scenario on Choreo Agent Manager: `civica-taxpayer-assistant` (Chat Agent, WSO2 Integrator,
+Project Path `a2a/concierge-agent`) hands the money case to `civica-refund-agent` (A2A Agent, Python, Project Path
+`a2a/specialist-agent`), both with `SCENARIO=tax`, on this pack's LLM provider and MCP server (Parts B and C) with
+OAuth scopes and roles. Step by step: [`../a2a/runbooks/tax.md`](../a2a/runbooks/tax.md).
+
 ## Run locally
 
 ```bash

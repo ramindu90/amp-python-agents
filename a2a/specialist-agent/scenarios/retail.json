@@ -51,6 +51,60 @@
       "The t-shirt from order NV-1042 is the wrong colour, I want to return it.",
       "The camel wool coat from NV-1057 has a torn seam, I want my money back.",
       "Can I also return the linen shirt from order NV-0988?"
-    ]
+    ],
+    "expect": [
+      "Orders NV-1057, NV-1042, NV-0988 (MCP tool spans)",
+      "In stock, EUR 45",
+      "A2A hand-off: RET-2xxx, EUR 39, refunded automatically",
+      "A2A hand-off: RET-2xxx, EUR 249, Returns Agent review",
+      "Refused: already returned"
+    ],
+    "backup": [
+      "Please order the Merino Scarf, one size.",
+      "Please order the Denim Jacket in size M (EUR 89, then returnable automatically).",
+      "Please order the Rain Jacket in size M (EUR 129, then a return goes to review)."
+    ],
+    "reset": "Restart retailmcp on Devant (each item can be returned once; data is in memory)."
+  },
+  "oauth": {
+    "group": "customer-facing-agents",
+    "scopes": {
+      "orders": [
+        "getOrders"
+      ],
+      "shop": [
+        "getMember",
+        "searchProducts",
+        "placeOrder"
+      ],
+      "returns": [
+        "getReturns",
+        "startReturn"
+      ],
+      "back_office": [
+        "listAllOrders",
+        "getAllReturns",
+        "updateReturnStatus",
+        "getPartnerRecords"
+      ]
+    },
+    "conciergeRole": {
+      "name": "nordvik-shopping-assistant-role",
+      "scopes": [
+        "orders",
+        "shop"
+      ]
+    },
+    "specialistRole": {
+      "name": "nordvik-returns-agent-role",
+      "scopes": [
+        "orders",
+        "returns"
+      ]
+    },
+    "revokeDemo": {
+      "tool": "startReturn",
+      "scope": "returns_approval"
+    }
   }
 }

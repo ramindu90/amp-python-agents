@@ -187,6 +187,13 @@ Reuse the insurance one (e.g. `insurance-openai`) or create a new one:
 | 504 on a tool call | Devant cold start — disable scale-to-zero on `retailmcp`, retry |
 | LLM 401/403 | model not allowed in provider Access Control |
 
+### Part G — A2A agent pair (WSO2 Integrator chat agent + Python A2A agent)
+
+The same pack also has a two-agent scenario on Choreo Agent Manager: `nordvik-shopping-assistant` (Chat Agent, WSO2 Integrator,
+Project Path `a2a/concierge-agent`) hands the money case to `nordvik-returns-agent` (A2A Agent, Python, Project Path
+`a2a/specialist-agent`), both with `SCENARIO=retail`, on this pack's LLM provider and MCP server (Parts B and C) with
+OAuth scopes and roles. Step by step: [`../a2a/runbooks/retail.md`](../a2a/runbooks/retail.md).
+
 ## Run locally
 
 ```bash
